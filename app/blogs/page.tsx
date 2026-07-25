@@ -1,15 +1,31 @@
-import React from "react";
+import { cacheLife, cacheTag } from "next/cache";
+import { getBlogs } from "../service/getBlogs";
+import MyServerComponent from "../ui/MyServerComponent";
+
 
 const BlogsPage = async () => {
 
-    const posts = await fetch("https://jsonplaceholder.typicode.com/posts");
+  // "use cache";
+  // cacheLife("hours");
+  // cacheTag("posts");
 
-    const postData = await posts.json();
+  const blogs = await getBlogs();
 
-    console.log(postData);
-    return (
-        <div>Blogs Page</div>
-    );
+  console.log(blogs);
+
+  return (
+    <div>Blogs Page
+      {
+        blogs.map((blog: any) => {
+          <div key={blog.id}>
+            <h2>{blog.title}</h2>
+            <p>{blog.body}</p>
+          </div>;
+        })
+      }
+      <MyServerComponent />
+    </div>
+  );
 };
 
 export default BlogsPage;
