@@ -32,10 +32,12 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 
 const navLinks = [
-  { label: "Dashboard", href: "/" },
-  { label: "Projects", href: "/projects" },
-  { label: "Team", href: "/team" },
-  { label: "Reports", href: "/reports" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Contact", href: "/contact" },
+  { label: "News", href: "/news" },
+  { label: "Premium", href: "/premium" },
 ]
 
 const userMenuItems = [
