@@ -30,7 +30,7 @@ export async function proxy(request: NextRequest) {
     if (!decodedAccessToken?.success && decodedRefreshToken?.success) {
         // access token has expired but refresh token is valid, get new access token from backend
         const result = await getNewAccessToken();
-        console.log(result);
+        // console.log(result);
 
         if (result.success) {
             const newAccessToken = result.data.accessToken;
@@ -77,7 +77,11 @@ export async function proxy(request: NextRequest) {
 
     // authenticated page protection:authrization is not handled yet
     if (!accessToken && !isPublicRoute && !isAuthRoute) {
-        return NextResponse.redirect(new URL('/login', request.url));
+        const loginUrl = new URL('/login', request.url)
+
+        loginUrl.searchParams.set("redirectTo", pathname)
+
+        return NextResponse.redirect(loginUrl);
     }
 
     // Authorization: Role based access control

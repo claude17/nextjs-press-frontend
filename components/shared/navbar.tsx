@@ -30,6 +30,7 @@ import {
 import { logout } from "@/service/logout";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { NavbarProps } from "@/lib/types";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -41,45 +42,33 @@ const navLinks = [
 ]
 
 const userMenuItems = [
+  { label: "Dashboard", action: "dashboard", icon: LayoutDashboard },
   { label: "Profile", href: "/profile", icon: User },
   { label: "Settings", href: "/settings", icon: Settings },
-  { label: "Billing", href: "/billing", icon: CreditCard },
-  { label: "Support", href: "/support", icon: LifeBuoy },
+  // { label: "Billing", href: "/billing", icon: CreditCard },
+  // { label: "Support", href: "/support", icon: LifeBuoy },
 ]
 
-type IUser = {
-    success: boolean,
-    message: string,
-    data: {
-        profile : {
-            id : string,
-            name : string,
-            email : string,
-            activeStatus : string,
-            role : string,
-            createdAt : string,
-            updatedAt : string,
-            profile : {
-                id : string,
-                profilePhoto : string,
-                bio : string | null,
-                userId : string,
-                createdAt : string,
-                updatedAt : string
-            }
-        }
-    }
-}
 
-type NavbarProps = {
-    user: IUser
-}
 
 export function Navbar({user}:NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
   
   const router = useRouter()
   const handleUserMenuAction = async (action: string) => {
+
+    if (action === "dashboard") {
+      if (user.data.profile.role === "USER") {
+        router.push("/dashboard")
+      }
+      else if (user.data.profile.role === "AUTHOR") {
+        router.push("/author-dashboard")
+      }
+      else if (user.data.profile.role === "ADMIN") {
+        router.push("/admin-dashboard")
+      }
+      return
+    }
 
     if(action === "logout"){
         await logout();
@@ -139,11 +128,21 @@ export function Navbar({user}:NavbarProps) {
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               {userMenuItems.map((item) => (
-                <DropdownMenuItem className="cursor-pointer" key={item.href} asChild>
-                    <Link href={item.href}>
-                        <item.icon className="size-4" />
-                        {item.label}
+                <DropdownMenuItem key={item.label} className="cursor-pointer">
+                  {item.action ? (
+                    <button
+                      onClick={() => handleUserMenuAction(item.action)}
+                      className="flex w-full items-center gap-2"
+                    >
+                      <item.icon className="size-4" />
+                      {item.label}
+                    </button>
+                  ) : (
+                    <Link href={item.href!} className="flex items-center gap-2">
+                      <item.icon className="size-4" />
+                      {item.label}
                     </Link>
+                  )}
                 </DropdownMenuItem>
               ))}
               <DropdownMenuSeparator />

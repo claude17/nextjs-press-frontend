@@ -1,6 +1,3 @@
-"use server";
-
-import { JsonWebTokenError, JwtPayload, SignOptions } from "jsonwebtoken";
 import jwt from "jsonwebtoken";
 
 

@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { Toaster } from "sonner";
 import { Navbar } from "@/components/shared/navbar";
 import { getMe } from "@/service/getMe";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 
 
@@ -26,7 +27,10 @@ export default async function RootLayout({
 
         <Toaster position="top-right" richColors />
         {/* {Navbar} */}
-        {children}
+        <TooltipProvider>
+          {children}
+        </TooltipProvider>
+        
 
         {/* {Footer} */}
       </body>
